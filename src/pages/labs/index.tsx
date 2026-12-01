@@ -2,6 +2,7 @@ import {useState, useEffect, useRef} from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import Reveal from '@site/src/components/Reveal';
+import GlyphField from '@site/src/components/GlyphField';
 import ExitIntentModal from '@site/src/components/ExitIntentModal';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -588,11 +589,17 @@ export default function LabsPage() {
           <div className="lr-labs-stack">
 
             {/* ── Hero ────────────────────────────────────────────── */}
-            <Reveal className="lr-labs-hero lr-surface-card">
+            <section className="lr-hero2 lr-labs-hero2" aria-labelledby="lr-labs-title">
+              <GlyphField />
               <div className="lr-labs-hero__content">
-                <span className="lr-eyebrow">La Rebelion Labs</span>
-                <h1>Tools built in the field, shipped from the trenches.</h1>
-                <p>
+                <p className="lr-kicker">
+                  <span className="lr-kicker__dot" aria-hidden="true" />
+                  La Rebelion Labs
+                </p>
+                <h1 id="lr-labs-title" className="lr-hero2__title">
+                  Tools built in the field, shipped from the <span className="lr-accent-word">trenches.</span>
+                </h1>
+                <p className="lr-hero2__lede">
                   CLIs, SaaS platforms, and experiments born from real
                   infrastructure work. Every project here solves a problem we
                   have actually hit in production.
@@ -662,12 +669,14 @@ export default function LabsPage() {
                   <span>Deprecated</span>
                 </button>
               </div>
-            </Reveal>
+            </section>
 
             {/* ── Filters ─────────────────────────────────────────── */}
             <Reveal className="lr-labs-filters" delay={60}>
               <div className="lr-labs-search-wrap">
+                <label className="sr-only" htmlFor="lr-labs-search">Search projects</label>
                 <input
+                  id="lr-labs-search"
                   className="lr-labs-search"
                   type="search"
                   placeholder="Search projects…"
@@ -736,8 +745,8 @@ export default function LabsPage() {
                 </CollapsibleSection>
               )
             )}
-
-            {/* ── Pricing ─────────────────────────────────────────── */}
+{/* 
+            {/* ── Pricing ─────────────────────────────────────────── * /}
             {pricing && (
               <section className="lr-labs-section">
                 <PricingSection
@@ -745,7 +754,8 @@ export default function LabsPage() {
                   onNewsletterOpen={() => setNewsletterModalOpen(true)}
                 />
               </section>
-            )}
+            )} 
+*/}
 
             {/* ── Archive: Deprecated & On-Hold ──────────────────── */}
             {archive.length > 0 && (

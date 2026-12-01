@@ -15,6 +15,7 @@ import TOC from '@theme/TOC';
 import type {Props} from '@theme/BlogPostPage';
 import type {BlogSidebar} from '@docusaurus/plugin-content-blog';
 import NewsletterPanel from '@site/src/components/NewsletterPanel';
+import ReadingProgress from '@site/src/components/ReadingProgress';
 
 function BlogPostPageContent({
   sidebar,
@@ -43,6 +44,7 @@ function BlogPostPageContent({
           />
         ) : undefined
       }>
+      <ReadingProgress />
       <ContentVisibility metadata={metadata} />
       <BlogPostItem>{children}</BlogPostItem>
       <NewsletterPanel variant="postscript" />

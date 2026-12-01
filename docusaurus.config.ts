@@ -71,7 +71,7 @@ const config: Config = {
           onUntruncatedBlogPosts: 'ignore',
         },
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: ['./src/css/custom.css', './src/css/redesign.css'],
         },
         gtag: {
           trackingID: 'G-5QXB4Y9B0R',
