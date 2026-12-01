@@ -381,51 +381,6 @@
             <category>cloud</category>
         </item>
         <item>
-            <title><![CDATA[Siri Meets MCP, Without Using MCP]]></title>
-            <link>https://rebelion.la/siri-meets-mcp-without-using-mcp</link>
-            <guid>https://rebelion.la/siri-meets-mcp-without-using-mcp</guid>
-            <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
-            <description><![CDATA[Apple's Siri AI preview lets apps expose App Intents as tools Siri can call. It isn't MCP, but it raises the same question: should every assistant get its own implementation of your business capabilities?]]></description>
-            <content:encoded><![CDATA[
-<p>"Hey Siri, order me a pad thai."</p>
-<p>The food delivery app takes the order, and nobody opens it. No home screen, no menu, no banner ads. Just a card and a Confirm button.</p>
-<p>Is that the future of apps, or their disappearance?</p>
-<!-- -->
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="apple-opens-siri-to-every-app">Apple Opens Siri to Every App<a href="https://rebelion.la/siri-meets-mcp-without-using-mcp#apple-opens-siri-to-every-app" class="hash-link" aria-label="Direct link to Apple Opens Siri to Every App" title="Direct link to Apple Opens Siri to Every App" translate="no">​</a></h2>
-<p>The story started with a <a href="https://www.linkedin.com/posts/rholmes84_apple-has-officially-opened-siri-ai-to-every-share-7523716894936215552-ca4w" target="_blank" rel="noopener noreferrer" class="">LinkedIn post by Rich Holmes</a>. According to the post and <a href="https://developer.apple.com/news/?id=gdk2umrf" target="_blank" rel="noopener noreferrer" class="">Apple's developer news</a>, Apple is opening Siri AI to every app. In the iOS 27.3 beta, any app can turn its App Intents into tools that Siri can call.</p>
-<p>In plain words: Siri can use your app on someone's behalf.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-a-request-flows">How a Request Flows<a href="https://rebelion.la/siri-meets-mcp-without-using-mcp#how-a-request-flows" class="hash-link" aria-label="Direct link to How a Request Flows" title="Direct link to How a Request Flows" translate="no">​</a></h2>
-<p>Take the pad thai order:</p>
-<ol>
-<li class=""><strong>Someone asks, and never opens the app.</strong> Siri picks your app, but it can only use the actions you have exposed: find a dish, add it to the basket, quote delivery.</li>
-<li class=""><strong>An app skill guides Siri.</strong> Skills tell Siri which of your actions to run, and in what order, for a single request.</li>
-<li class=""><strong>The answer comes back as your card snippet</strong>, in your app's own design. That card is the only place your brand shows up.</li>
-<li class=""><strong>The user checks the card and taps Confirm.</strong></li>
-<li class=""><strong>Follow-ups just work.</strong> Once the order becomes a Live Activity, requests like "leave it at the side door" work without naming the app.</li>
-</ol>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-fine-print">The Fine Print<a href="https://rebelion.la/siri-meets-mcp-without-using-mcp#the-fine-print" class="hash-link" aria-label="Direct link to The Fine Print" title="Direct link to The Fine Print" translate="no">​</a></h2>
-<div class="lr-media-embed"><iframe src="https://www.youtube.com/embed/ecBF4WdEtk4" title="Embedded media" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
-<p>This is a preview. According to the <a href="https://developer.apple.com/documentation/appintents/siri-ai-developer-preview" target="_blank" rel="noopener noreferrer" class="">Siri AI developer preview documentation</a>, it runs only on Apple Intelligence devices and only for internal TestFlight testers. Siri also has a reputation to repair.</p>
-<p>Still, if Apple gets this right, it could open a major new distribution channel for headless use cases on iOS. That raises an uncomfortable question for product teams: would you accept an app that is basically invisible? Judging by how many companies already build for MCP, ChatGPT, and Gemini, the answer looks like yes.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sound-familiar">Sound Familiar?<a href="https://rebelion.la/siri-meets-mcp-without-using-mcp#sound-familiar" class="hash-link" aria-label="Direct link to Sound Familiar?" title="Direct link to Sound Familiar?" translate="no">​</a></h2>
-<p>Actions an assistant can discover. A guide for chaining them. A result rendered back to the user.</p>
-<p>That is what the MCP community has been building toward: AI assistants that don't just answer questions, but execute real operations against real systems.</p>
-<p>To be clear, Apple's approach isn't MCP. It's App Intents. But it looks like the Apple way of building an MCP, kind of. Same idea, with Apple's walls, Apple's rules, and Apple's polish.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="one-capability-many-assistants">One Capability, Many Assistants<a href="https://rebelion.la/siri-meets-mcp-without-using-mcp#one-capability-many-assistants" class="hash-link" aria-label="Direct link to One Capability, Many Assistants" title="Direct link to One Capability, Many Assistants" translate="no">​</a></h2>
-<p>Here is the bigger question. If Siri, ChatGPT, Claude, and tomorrow's agents all need the same business capabilities, should we build and maintain a separate implementation for each one?</p>
-<p>AI made code cheap. Ownership is still expensive. Every copy is more code to secure, test, and keep in sync. The day one copy drifts, your customers get different answers depending on which assistant they asked.</p>
-<p>Maybe the future isn't about picking which AI protocol wins. Maybe it is about making your business capabilities reachable through all of them, from one source of truth, without duplicating the systems behind them.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="where-i-land">Where I Land<a href="https://rebelion.la/siri-meets-mcp-without-using-mcp#where-i-land" class="hash-link" aria-label="Direct link to Where I Land" title="Direct link to Where I Land" translate="no">​</a></h2>
-<p>MCP may not become the universal protocol. But the capability-driven architecture it helped popularize could become universal.</p>
-<p>Design your capabilities once, keep your API as the contract, and let each assistant plug in through its own adapter. Siri today. Whatever comes next, tomorrow. Read more about our <a href="https://mcp.com.ai/tags/api-first" target="_blank" rel="noopener noreferrer" class="">API-first</a> approach in our MCP posts.</p>
-<p>Would you let your app go invisible? And how many times are you willing to rebuild the same capability for every assistant?</p>
-<p>BeHAPI and GoRebels! ✊🏽</p>]]></content:encoded>
-            <category>mcp</category>
-            <category>ai-agents</category>
-            <category>api-first</category>
-            <category>architecture</category>
-        </item>
-        <item>
             <title><![CDATA[Which AI Coding Harness? A Field Guide to AI in Your SDLC]]></title>
             <link>https://rebelion.la/which-ai-coding-harness-sdlc</link>
             <guid>https://rebelion.la/which-ai-coding-harness-sdlc</guid>
@@ -553,6 +508,51 @@
             <category>developer-tools</category>
             <category>mcp</category>
             <category>software-engineering</category>
+        </item>
+        <item>
+            <title><![CDATA[Siri Meets MCP, Without Using MCP]]></title>
+            <link>https://rebelion.la/siri-meets-mcp-without-using-mcp</link>
+            <guid>https://rebelion.la/siri-meets-mcp-without-using-mcp</guid>
+            <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Apple's Siri AI preview lets apps expose App Intents as tools Siri can call. It isn't MCP, but it raises the same question: should every assistant get its own implementation of your business capabilities?]]></description>
+            <content:encoded><![CDATA[
+<p>"Hey Siri, order me a pad thai."</p>
+<p>The food delivery app takes the order, and nobody opens it. No home screen, no menu, no banner ads. Just a card and a Confirm button.</p>
+<p>Is that the future of apps, or their disappearance?</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="apple-opens-siri-to-every-app">Apple Opens Siri to Every App<a href="https://rebelion.la/siri-meets-mcp-without-using-mcp#apple-opens-siri-to-every-app" class="hash-link" aria-label="Direct link to Apple Opens Siri to Every App" title="Direct link to Apple Opens Siri to Every App" translate="no">​</a></h2>
+<p>The story started with a <a href="https://www.linkedin.com/posts/rholmes84_apple-has-officially-opened-siri-ai-to-every-share-7523716894936215552-ca4w" target="_blank" rel="noopener noreferrer" class="">LinkedIn post by Rich Holmes</a>. According to the post and <a href="https://developer.apple.com/news/?id=gdk2umrf" target="_blank" rel="noopener noreferrer" class="">Apple's developer news</a>, Apple is opening Siri AI to every app. In the iOS 27.3 beta, any app can turn its App Intents into tools that Siri can call.</p>
+<p>In plain words: Siri can use your app on someone's behalf.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-a-request-flows">How a Request Flows<a href="https://rebelion.la/siri-meets-mcp-without-using-mcp#how-a-request-flows" class="hash-link" aria-label="Direct link to How a Request Flows" title="Direct link to How a Request Flows" translate="no">​</a></h2>
+<p>Take the pad thai order:</p>
+<ol>
+<li class=""><strong>Someone asks, and never opens the app.</strong> Siri picks your app, but it can only use the actions you have exposed: find a dish, add it to the basket, quote delivery.</li>
+<li class=""><strong>An app skill guides Siri.</strong> Skills tell Siri which of your actions to run, and in what order, for a single request.</li>
+<li class=""><strong>The answer comes back as your card snippet</strong>, in your app's own design. That card is the only place your brand shows up.</li>
+<li class=""><strong>The user checks the card and taps Confirm.</strong></li>
+<li class=""><strong>Follow-ups just work.</strong> Once the order becomes a Live Activity, requests like "leave it at the side door" work without naming the app.</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-fine-print">The Fine Print<a href="https://rebelion.la/siri-meets-mcp-without-using-mcp#the-fine-print" class="hash-link" aria-label="Direct link to The Fine Print" title="Direct link to The Fine Print" translate="no">​</a></h2>
+<div class="lr-media-embed"><iframe src="https://www.youtube.com/embed/ecBF4WdEtk4" title="Embedded media" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+<p>This is a preview. According to the <a href="https://developer.apple.com/documentation/appintents/siri-ai-developer-preview" target="_blank" rel="noopener noreferrer" class="">Siri AI developer preview documentation</a>, it runs only on Apple Intelligence devices and only for internal TestFlight testers. Siri also has a reputation to repair.</p>
+<p>Still, if Apple gets this right, it could open a major new distribution channel for headless use cases on iOS. That raises an uncomfortable question for product teams: would you accept an app that is basically invisible? Judging by how many companies already build for MCP, ChatGPT, and Gemini, the answer looks like yes.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sound-familiar">Sound Familiar?<a href="https://rebelion.la/siri-meets-mcp-without-using-mcp#sound-familiar" class="hash-link" aria-label="Direct link to Sound Familiar?" title="Direct link to Sound Familiar?" translate="no">​</a></h2>
+<p>Actions an assistant can discover. A guide for chaining them. A result rendered back to the user.</p>
+<p>That is what the MCP community has been building toward: AI assistants that don't just answer questions, but execute real operations against real systems.</p>
+<p>To be clear, Apple's approach isn't MCP. It's App Intents. But it looks like the Apple way of building an MCP, kind of. Same idea, with Apple's walls, Apple's rules, and Apple's polish.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="one-capability-many-assistants">One Capability, Many Assistants<a href="https://rebelion.la/siri-meets-mcp-without-using-mcp#one-capability-many-assistants" class="hash-link" aria-label="Direct link to One Capability, Many Assistants" title="Direct link to One Capability, Many Assistants" translate="no">​</a></h2>
+<p>Here is the bigger question. If Siri, ChatGPT, Claude, and tomorrow's agents all need the same business capabilities, should we build and maintain a separate implementation for each one?</p>
+<p>AI made code cheap. Ownership is still expensive. Every copy is more code to secure, test, and keep in sync. The day one copy drifts, your customers get different answers depending on which assistant they asked.</p>
+<p>Maybe the future isn't about picking which AI protocol wins. Maybe it is about making your business capabilities reachable through all of them, from one source of truth, without duplicating the systems behind them.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="where-i-land">Where I Land<a href="https://rebelion.la/siri-meets-mcp-without-using-mcp#where-i-land" class="hash-link" aria-label="Direct link to Where I Land" title="Direct link to Where I Land" translate="no">​</a></h2>
+<p>MCP may not become the universal protocol. But the capability-driven architecture it helped popularize could become universal.</p>
+<p>Design your capabilities once, keep your API as the contract, and let each assistant plug in through its own adapter. Siri today. Whatever comes next, tomorrow. Read more about our <a href="https://mcp.com.ai/tags/api-first" target="_blank" rel="noopener noreferrer" class="">API-first</a> approach in our MCP posts.</p>
+<p>Would you let your app go invisible? And how many times are you willing to rebuild the same capability for every assistant?</p>
+<p>BeHAPI and GoRebels! ✊🏽</p>]]></content:encoded>
+            <category>mcp</category>
+            <category>ai-agents</category>
+            <category>api-first</category>
+            <category>architecture</category>
         </item>
         <item>
             <title><![CDATA[Your Tech Stack Is Not Your Identity: How Engineers Can Stay Valuable in the AI Era]]></title>
