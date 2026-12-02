@@ -1376,3 +1376,60 @@ a.lr-more-link:hover {
 .lr-archive-group a:hover {
   color: var(--lr-text);
 }
+
+/* ── Mobile menu ────────────────────────────────────────────────────────────
+   backdrop-filter on .navbar makes it the containing block for the fixed
+   .navbar-sidebar, clipping the drawer to the navbar's 64px height.
+   Drop the blur while the drawer is open and give the drawer the full screen. */
+.navbar.navbar-sidebar--show {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: #000;
+}
+.navbar-sidebar {
+  background: #000;
+  height: 100vh;
+  height: 100dvh;
+  width: min(86vw, 360px);
+  z-index: calc(var(--ifm-z-index-fixed, 200) + 2);
+}
+.navbar-sidebar__backdrop {
+  background: rgba(0, 0, 0, 0.7);
+  height: 100vh;
+  height: 100dvh;
+  z-index: calc(var(--ifm-z-index-fixed, 200) + 1);
+}
+.navbar-sidebar__brand {
+  border-bottom: 1px solid var(--lr-hair);
+  box-shadow: none;
+  min-height: 64px;
+}
+.navbar-sidebar__items {
+  height: calc(100dvh - 64px);
+}
+.navbar-sidebar .menu {
+  padding: 1rem 0.75rem;
+}
+.navbar-sidebar .menu__link {
+  border-radius: 10px;
+  color: var(--lr-muted);
+  font-size: 1.05rem;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+}
+.navbar-sidebar .menu__link:hover,
+.navbar-sidebar .menu__link--active {
+  background: var(--lr-raised);
+  color: var(--lr-text);
+}
+.navbar-sidebar .menu__link--active {
+  box-shadow: inset 2px 0 0 var(--lr-accent);
+}
+.navbar-sidebar__back {
+  background: transparent;
+  color: var(--lr-muted);
+  font-family: var(--lr-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
