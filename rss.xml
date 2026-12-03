@@ -4,10 +4,137 @@
         <title>La Rebelion Labs Blog</title>
         <link>https://rebelion.la</link>
         <description>La Rebelion Labs Blog</description>
-        <lastBuildDate>Tue, 17 Nov 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[Video and Image Filters with No AI and Free]]></title>
+            <link>https://rebelion.la/video-and-image-filters-with-no-ai-and-free</link>
+            <guid>https://rebelion.la/video-and-image-filters-with-no-ai-and-free</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Learn how to create video and image filters using local tools without relying on AI or paid services.]]></description>
+            <content:encoded><![CDATA[
+<p>You want to create image and video filters similar to those found on social media platforms, but without relying on AI or paid services. This guide will show you how to achieve that using local tools like FFmpeg and open-source technologies.</p>
+<p><strong>Yes! FFmpeg can be used as the foundation for a Snapchat-like photo and video filter engine.</strong> You don't necessarily need generative AI, expensive APIs, or cloud-based image processing services to achieve many of these effects.</p>
+<!-- -->
+<p>However, there is an important distinction between Snapchat <strong>Filters</strong> and <strong>Lenses</strong>:</p>
+<ul>
+<li class=""><strong>Filters:</strong> Modify colors, brightness, saturation, textures, lighting, and the overall appearance of an image. FFmpeg can handle these natively.</li>
+<li class=""><strong>Lenses:</strong> Detect faces, modify facial features, add virtual makeup, replace backgrounds, or attach objects to a person's face. These require computer vision combined with FFmpeg or another rendering engine.</li>
+</ul>
+<p>You could build a completely local, reusable, and deterministic photo filter engine using open-source technologies.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-what-kind-of-filters-can-you-create-with-ffmpeg">1. What kind of filters can you create with FFmpeg?<a href="https://rebelion.la/video-and-image-filters-with-no-ai-and-free#1-what-kind-of-filters-can-you-create-with-ffmpeg" class="hash-link" aria-label="Direct link to 1. What kind of filters can you create with FFmpeg?" title="Direct link to 1. What kind of filters can you create with FFmpeg?" translate="no">​</a></h2>
+<table><thead><tr><th>Effect</th><th>FFmpeg alone?</th><th>Technology</th></tr></thead><tbody><tr><td>Instagram-style color filters</td><td>Yes</td><td>LUT, curves</td></tr><tr><td>Vintage photography</td><td>Yes</td><td>Color balance, noise</td></tr><tr><td>Cinematic effects</td><td>Yes</td><td>LUT, contrast</td></tr><tr><td>Cartoon effects</td><td>Partially</td><td>Edge detection, color quantization</td></tr><tr><td>Soft skin effect</td><td>Partially</td><td>Bilateral smoothing</td></tr><tr><td>Beauty filters</td><td>Partially</td><td>FFmpeg + MediaPipe</td></tr><tr><td>Virtual makeup</td><td>No</td><td>MediaPipe + WebGL</td></tr><tr><td>Dog ears and nose</td><td>No</td><td>MediaPipe + overlays</td></tr><tr><td>Face slimming</td><td>No</td><td>MediaPipe + mesh warping</td></tr><tr><td>Enlarged eyes</td><td>No</td><td>MediaPipe + mesh warping</td></tr><tr><td>Background replacement</td><td>Partially</td><td>Image segmentation + FFmpeg</td></tr><tr><td>Animated stickers</td><td>Yes</td><td>Overlay</td></tr><tr><td>Portrait background blur</td><td>Partially</td><td>Image segmentation + FFmpeg</td></tr></tbody></table>
+<p>FFmpeg already provides hundreds of filters that can be combined into reusable processing pipelines.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-creating-photo-filters-using-ffmpeg">2. Creating photo filters using FFmpeg<a href="https://rebelion.la/video-and-image-filters-with-no-ai-and-free#2-creating-photo-filters-using-ffmpeg" class="hash-link" aria-label="Direct link to 2. Creating photo filters using FFmpeg" title="Direct link to 2. Creating photo filters using FFmpeg" translate="no">​</a></h2>
+<p>Here are six examples you can experiment with immediately.</p>
+<p><img decoding="async" loading="lazy" src="https://images.openai.com/static-rsc-4/foiHHe3ISORm9SBfc1QbgxPjm55_3ZQFpH_kSN3HZlIk__i0Fem6_GHGkMxHrDtqFjjQVCOjHSxN5c7YUtv5h8Y7d8Bn4Udnv6fDyhjRHAXC4DLMoJknRtSgnWLknug06ghe9CdTCkujKEhdduDfWD9M-O7iq-PHj_yxvVFkpAs?purpose=inline" alt="How to Pose for Pictures: The Ultimate Guide | PetaPixel" class="img_ev3q"></p>
+<p><strong>Golden Hour</strong></p>
+<p>Warmer colors, brighter skin tones and a sunset-like atmosphere.</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token plain">ffmpeg -i input.jpg \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -vf "eq=brightness=0.05:saturation=1.3:contrast=1.1,colorbalance=rs=0.08:bs=-0.08" \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -frames:v 1 golden.jpg</span><br></div></code></pre></div></div>
+<p><img decoding="async" loading="lazy" src="https://images.openai.com/static-rsc-4/sd6xyepeJi6odV9Udv9s6vNgdAAmbSkYSkdtr95yLVslWuWa-Hn02Z1vawnMKdwOQc__GaOsxU6FvPgvP2RUjV5degFqfwzVmHoseUnCa8UdUAZ9NgnKfgd1KBUsxbvVXaXdjivkmAC3Ui05L41bxeQp1UxN6tFlYc9NxYCbLaU?purpose=inline" alt="Birthday in Montpellier Shot on Film - Independent People" class="img_ev3q"></p>
+<p><strong>Vintage Film</strong></p>
+<p>Faded colors, film grain and darker edges.</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token plain">ffmpeg -i input.jpg \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -vf "eq=saturation=0.7:contrast=0.9,curves=preset=vintage,noise=alls=8:allf=t,vignette" \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -frames:v 1 vintage.jpg</span><br></div></code></pre></div></div>
+<p><img decoding="async" loading="lazy" src="https://images.openai.com/static-rsc-4/tTQQc6JTRjRa3pmZLkZ6OXoQvwvTZiyGt9i1tw2jIM1Oys3U26ncovll2okfdc6hsoC_34z0ig9R0HXjdwKeT0G47MShs-3qe4ct59GOwv3fcRRvIgM0DFnV8oEJ8ZmNtQbNOYJzrgZ9PRugHMyCoPq9r_ZXo9dLvXXGI79pI1o?purpose=inline" alt="Integrating AI Generations into Your Photography Workflow with Grok Imagine | by Carolina Delgado | Feb, 2026 | Medium" class="img_ev3q"></p>
+<p><strong>Cinematic</strong></p>
+<p>Stronger contrast with teal shadows and warm highlights.</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token plain">ffmpeg -i input.jpg \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -vf "eq=contrast=1.2:saturation=1.2,colorbalance=rs=-0.08:bs=0.1:rh=0.1:bh=-0.05" \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -frames:v 1 cinematic.jpg</span><br></div></code></pre></div></div>
+<p><img decoding="async" loading="lazy" src="https://images.openai.com/static-rsc-4/fsR1wvp2bQGWuYYUlD7HoJqKOsz5SP_As03bcugdVsoupr_b7kHCljhylvU9FYztGXInYJcFUtamkxP8Tu3T57xUemy8Xgn6A4C4EMcoN5WnPQqYag5AcMm6gJZ4f5dZrfV1g1VFSKPPwyOxU1PXrHiBusveSWM2yjslA2QJmmA?purpose=inline" alt="Add a Dreamy Filter to Your Image Online Free | Pokecut" class="img_ev3q"></p>
+<p><strong>Soft Beauty</strong></p>
+<p>General smoothing with a slightly brighter appearance.</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token plain">ffmpeg -i input.jpg \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -vf "bilateral=sigmaS=5:sigmaR=0.1,eq=brightness=0.03:saturation=1.1" \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -frames:v 1 beauty.jpg</span><br></div></code></pre></div></div>
+<p><img decoding="async" loading="lazy" src="https://images.openai.com/static-rsc-4/2_UM46Mhwfu8BOGTBwkWgl93SpRH_By0oBdvYP_7zY-YSgTJGfA9_xGm-xl_mGJU94J4GIobYzOALARShMP0brNdI4anTgif7jVwbcC150qPamNCgjaZ1tSAY-IQ9_Jxd-ISCt1W_1HtDtNmhHTGq3uupHQ9YrMGo1kKLoQDvjI?purpose=inline" alt="Pin on Photography Inspirations" class="img_ev3q"></p>
+<p><strong>Dramatic Black &amp; White</strong></p>
+<p>High contrast, monochrome photography.</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token plain">ffmpeg -i input.jpg \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -vf "hue=s=0,eq=contrast=1.4,vignette" \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -frames:v 1 dramatic.jpg</span><br></div></code></pre></div></div>
+<p><img decoding="async" loading="lazy" src="https://images.openai.com/static-rsc-4/yHpGZI6g-07q080I95-MPOViJq9hisU-qVBg1eUzIwqfa70qp5u92EJMigy2V15WuhYoeMQ8YYLnEklOevyZGg6hJzghd_8YReFgi_93K9gooEP4v5O2Kg8OUeRbUMQQY_modExflm6BpTV6ZLrVPoNj7ZBjnQ9OKIMlFK_Ljrs?purpose=inline" alt="Portfolio | Discover Stunning Photography Today — Your Site Title" class="img_ev3q"></p>
+<p><strong>Pastel Pink</strong></p>
+<p>Soft contrast and pink highlights.</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token plain">ffmpeg -i input.jpg \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -vf "eq=brightness=0.06:contrast=0.85:saturation=0.8,colorbalance=rh=0.1:bh=0.05" \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -frames:v 1 pastel.jpg</span><br></div></code></pre></div></div>
+<p>The images above are visual references for the intended aesthetics, rather than actual outputs from these commands. The filter parameters are suggested starting points.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-interactive-photo-filter-playground">3. Interactive photo filter playground<a href="https://rebelion.la/video-and-image-filters-with-no-ai-and-free#3-interactive-photo-filter-playground" class="hash-link" aria-label="Direct link to 3. Interactive photo filter playground" title="Direct link to 3. Interactive photo filter playground" translate="no">​</a></h2>
+<p>You could expose the filter parameters through a UI and dynamically generate the corresponding FFmpeg commands.</p>
+<p>Here is a browser-based prototype of that concept.</p>
+<div class="playground_NO0U"><div class="presetLabel_s0tH">Select a filter preset</div><div class="presets_FK9x" aria-label="Filter presets"><button type="button" class="preset_bWSK" aria-pressed="true">Original</button><button type="button" class="preset_bWSK" aria-pressed="false">Golden Hour</button><button type="button" class="preset_bWSK" aria-pressed="false">Vintage</button><button type="button" class="preset_bWSK" aria-pressed="false">Cinematic</button><button type="button" class="preset_bWSK" aria-pressed="false">Soft Beauty</button><button type="button" class="preset_bWSK" aria-pressed="false">Monochrome</button><button type="button" class="preset_bWSK" aria-pressed="false">Pastel</button></div><div class="controls_d7dP"><label class="control_qUS5"><span class="controlHeading_rII_"><span>Brightness</span><span class="value_gXM3">0.00</span></span><input type="range" aria-label="Brightness" min="-1" max="1" step="0.01" value="0"></label><label class="control_qUS5"><span class="controlHeading_rII_"><span>Contrast</span><span class="value_gXM3">1.00</span></span><input type="range" aria-label="Contrast" min="0" max="3" step="0.01" value="1"></label><label class="control_qUS5"><span class="controlHeading_rII_"><span>Saturation</span><span class="value_gXM3">1.00</span></span><input type="range" aria-label="Saturation" min="0" max="2" step="0.01" value="1"></label><label class="control_qUS5"><span class="controlHeading_rII_"><span>Warmth</span><span class="value_gXM3">0%</span></span><input type="range" aria-label="Warmth" min="0" max="100" step="1" value="0"></label><label class="control_qUS5"><span class="controlHeading_rII_"><span>Softness</span><span class="value_gXM3">0.0</span></span><input type="range" aria-label="Softness" min="0" max="5" step="0.1" value="0"></label></div><div class="commandSection_gMN8"><div class="commandHeading_rcgK"><strong>Generated FFmpeg command</strong><button type="button" class="copy_KfZy">Copy</button></div><code class="command_FaYW">ffmpeg -i input.jpg -vf "eq=brightness=0.00:contrast=1.00:saturation=1.00" -frames:v 1 output.jpg</code><div class="status_QW0U" role="status"></div><button type="button" class="reset_NDmY">Reset adjustments</button></div></div>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>note</div><div class="admonitionContent_BuS1"><p>The presets are starting points using the controls above, not exact reproductions of the example commands. Replace <code>input.jpg</code> and <code>output.jpg</code> with your own file names before running the generated command.</p></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-the-real-opportunity-lut-based-filters">4. The real opportunity: LUT-based filters<a href="https://rebelion.la/video-and-image-filters-with-no-ai-and-free#4-the-real-opportunity-lut-based-filters" class="hash-link" aria-label="Direct link to 4. The real opportunity: LUT-based filters" title="Direct link to 4. The real opportunity: LUT-based filters" translate="no">​</a></h2>
+<p>Instead of manually defining hundreds of FFmpeg commands, you can use <strong>Lookup Tables (LUTs)</strong>.</p>
+<p>LUTs are essentially reusable color transformation profiles. Professional photographers, filmmakers, and editing applications use them extensively.</p>
+<p><img decoding="async" loading="lazy" src="https://images.openai.com/static-rsc-4/ppRsFA0bSTZM_T4CAKsGj-oMovmWN2anivWWf6J5oNbjr8mgsK0RkXi2nIDIyD7ULMgaC9Q2E-F9Mx59M-M9nZ2y1O-_hvAYdgq-CpDUmTow4QmpO8_ZRMrAQeqNCxGc5WH398SmfzYst6nnmppjgDG-a_4coE_J2oWYETmKfYw?purpose=inline" alt="René Schädler | Featured Photographer | On Landscape" class="img_ev3q"></p>
+<p><strong>Original</strong></p>
+<p><img decoding="async" loading="lazy" src="https://images.openai.com/static-rsc-4/LyDXHPRkOZf5OrWhoDlLhItXoMKlC_zV7kbcP3W-S57Tef4scwdKWrcah_PWlYuARNOyj3gqz_sgtd-IPbgl7AY6N7tnf3ILbDreiSRsU1PIHVso0yJR7okwImIXs3SpHIzCSrtNScokKyqpm55vEzmEk_L9iOKhGTOhQVBrRE4?purpose=inline" alt="Mission Travel Tours | Destinations" class="img_ev3q"></p>
+<p><strong>Cinematic LUT look</strong></p>
+<p><img decoding="async" loading="lazy" src="https://images.openai.com/static-rsc-4/h2AB7sdF8BqeDNT51NIG13TuZk4VYzQZt39rPmscohBEfHWhdsB_9KU7PcjDipVpW-F0oTkCDceYTig3NJB0hUuFcp-JyemWVTcWsknPsieXT67T7NgN2htRXZKuT127SOJ0DvGfAO-VaF3IwnzgMaI7gwgynH_m1gxUQEePa1s?purpose=inline" alt="Fall roadtrip through Glacier National Park — Jeremiah &amp; Rachel Photography" class="img_ev3q"></p>
+<p><strong>Vintage LUT look</strong></p>
+<p><img decoding="async" loading="lazy" src="https://images.openai.com/static-rsc-4/Wz4gC9w4GvGERraUrL9YiC0qjzYg-kti_quNeBxuwILYOhz1-WA-e_1ae4uYjnsy5UyIABlwBtteEdGcXhLsJeHfN_doXsSEDP6XhvSiC_g9WuR855lu9TOIUA8z5fo95yGKVXAJk-AxXuvEbZPRHPy2ZdpFCbGt29bRt3yCKVA?purpose=inline" alt="The Great Aurora Chase: A Local’s Guide to Capturing the Northern Ligh" class="img_ev3q"></p>
+<p><strong>Moody LUT look</strong></p>
+<p>FFmpeg natively supports 3D LUT files, including the popular <code>.cube</code> format.</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token plain">ffmpeg -i input.jpg \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -vf "lut3d=file=cinematic.cube" \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -frames:v 1 output.jpg</span><br></div></code></pre></div></div>
+<p>The interesting part is that the exact same filter works with video:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token plain">ffmpeg -i input.mp4 \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -vf "lut3d=file=cinematic.cube" \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -c:a copy output.mp4</span><br></div></code></pre></div></div>
+<p>You could build a catalog of hundreds of filters without changing your application code.</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token plain">filters/</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">├── cinematic/</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">│   ├── teal-orange.cube</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">│   └── hollywood.cube</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">├── vintage/</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">│   ├── retro-90s.cube</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">│   └── analog-film.cube</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">├── portrait/</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">│   ├── golden-hour.cube</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">│   └── warm-skin.cube</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">└── aesthetic/</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    ├── pastel.cube</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    └── moody.cube</span><br></div></code></pre></div></div>
+<p>Adding new color filters becomes a matter of adding assets, not developing new algorithms.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-how-to-create-actual-snapchat-like-face-lenses">5. How to create actual Snapchat-like face lenses<a href="https://rebelion.la/video-and-image-filters-with-no-ai-and-free#5-how-to-create-actual-snapchat-like-face-lenses" class="hash-link" aria-label="Direct link to 5. How to create actual Snapchat-like face lenses" title="Direct link to 5. How to create actual Snapchat-like face lenses" translate="no">​</a></h2>
+<p>This is where things get more interesting.</p>
+<p><img decoding="async" loading="lazy" src="https://images.openai.com/static-rsc-4/oaFx0CMyU2yGwsJffNDEHIPmO_lpircjp95JbsX-ph6NzOSh9ue49l6VeSn4V5tdFa3a_fctGvdr0comu1YMoF73Cf21oZrAxj_x0ToSBPjh3HKgxgCxEOV5RFpGckYmSGB-UYmq-3ZDTI-wkux4zlpS4_HoYKhx84r1nxfvB9M?purpose=inline" alt="Panduan deteksi tempat terkenal wajah untuk Android &nbsp;|&nbsp; Google AI Edge &nbsp;|&nbsp; Google AI for Developers" class="img_ev3q"></p>
+<p><strong>Face detection</strong></p>
+<p><img decoding="async" loading="lazy" src="https://images.openai.com/static-rsc-4/62ynAcavKyyRm2d6PDVX_kHOh2Jqi2BBa-VBjF_XWKANcJR9FOprUFcsirL96DxuYvIwXASdoNVJr5mUMi190e23K-5aG-jaWqcF1Xk-9qMhBG6DvnUuEvOL8O3_u6Wck7aVl7hxbUI7g58F1SQGzA_sSAWN-Tx1R_3dDntAFMU?purpose=inline" alt="Wish Upon A Scam | The FADER" class="img_ev3q"></p>
+<p><strong>Virtual accessories</strong></p>
+<p><img decoding="async" loading="lazy" src="https://images.openai.com/static-rsc-4/sPcaLaTDaXFc8__BS8fIeans9XXeGyOpByTXm1k64MgixygZMiJ0KxUJu_QgPqALLczdRSONQhwOCEYUHU_HZlvGHmzAnDDMqqFrNx1dhDOeywQKfUWqLD78D_0dBl_i3o8ALsie8Qg8HLdBG_IeEUdcOhL1ydFUbBAcPbtumOM?purpose=inline" alt="We Asked Dermatologists to Evaluate TikTok's Lip Filler Filter—Here's What They Said | Marie Claire" class="img_ev3q"></p>
+<p><strong>Virtual makeup</strong></p>
+<p>FFmpeg doesn't natively understand where your eyes, nose, mouth, or cheeks are.</p>
+<p>For that, I would use <strong><a href="https://github.com/google-ai-edge/mediapipe" target="_blank" rel="noopener noreferrer" class="">Google MediaPipe</a></strong>.</p>
+<p>MediaPipe Face Landmarker provides 478 three-dimensional facial landmarks and supports photos, videos, and live camera streams.</p>
+<p>This allows your application to calculate:</p>
+<ul>
+<li class="">Eye position and distance.</li>
+<li class="">Nose and mouth coordinates.</li>
+<li class="">Face orientation and rotation.</li>
+<li class="">Facial expressions.</li>
+<li class="">Facial contours.</li>
+</ul>
+<p>Then you can use these coordinates to position transparent PNGs, apply masks or deform specific facial regions.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="example-virtual-sunglasses">Example: Virtual sunglasses<a href="https://rebelion.la/video-and-image-filters-with-no-ai-and-free#example-virtual-sunglasses" class="hash-link" aria-label="Direct link to Example: Virtual sunglasses" title="Direct link to Example: Virtual sunglasses" translate="no">​</a></h3>
+<p>Once your application detects the face and calculates the correct position and size of the sunglasses, FFmpeg can render them.</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token plain">ffmpeg -i portrait.jpg -i glasses.png \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -filter_complex \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  "[1:v]scale=320:-1[glasses];[0:v][glasses]overlay=x=240:y=180" \</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  -frames:v 1 output.jpg</span><br></div></code></pre></div></div>
+<p>The coordinates and size in this example are hardcoded. MediaPipe would calculate them dynamically for each photo.</p>
+<p>For advanced lenses, including face slimming, enlarged eyes or virtual makeup, I would use <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGLShader" target="_blank" rel="noopener noreferrer" class="">WebGL shaders</a> or <a href="https://github.com/opencv/opencv" target="_blank" rel="noopener noreferrer" class="">OpenCV</a> for geometric transformations.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="6-recommended-architecture">6. Recommended architecture<a href="https://rebelion.la/video-and-image-filters-with-no-ai-and-free#6-recommended-architecture" class="hash-link" aria-label="Direct link to 6. Recommended architecture" title="Direct link to 6. Recommended architecture" translate="no">​</a></h2>
+<p>I would separate facial detection, filter definitions, preview and final rendering.</p>
+<p><img decoding="async" loading="lazy" alt="Architecture diagram: photo, video or camera input goes to a filter orchestrator, then to color filter and face lens engines. Their outputs are composited for live preview and final rendering." src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzYgOTUyIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzY3JpcHRpb24iPgogIDx0aXRsZSBpZD0idGl0bGUiPlBob3RvIGFuZCB2aWRlbyBmaWx0ZXIgYXJjaGl0ZWN0dXJlPC90aXRsZT4KICA8ZGVzYyBpZD0iZGVzY3JpcHRpb24iPklucHV0IG1lZGlhIGdvZXMgdG8gYSBmaWx0ZXIgb3JjaGVzdHJhdG9yLCB3aGljaCBmZWVkcyBhIGNvbG9yIGZpbHRlciBlbmdpbmUgYW5kIGEgZmFjZSBsZW5zIGVuZ2luZS4gVGhlaXIgcmVzdWx0cyBnbyB0byBhIGNvbXBvc2l0aW5nIGVuZ2luZSwgZm9sbG93ZWQgYnkgYSBsaXZlIHByZXZpZXcgYW5kIGEgZmluYWwgcmVuZGVyLjwvZGVzYz4KICA8cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjczNSIgaGVpZ2h0PSI5NTEiIHJ4PSIxNiIgZmlsbD0iIzMwMzAzMCIgc3Ryb2tlPSIjNDg0ODQ4Ii8+CgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk5OSIgc3Ryb2tlLXdpZHRoPSIyIj4KICAgIDxwYXRoIGQ9Ik0zNjggMTI0djUwbS04LTEyIDggMTIgOC0xMiIvPgogICAgPHBhdGggZD0iTTM2OCAyNjl2MzJIMTkydjMzbTE3Ni0zM2gxNzZ2MzMiLz4KICAgIDxwYXRoIGQ9Ik0xOTIgNDg5djQyaDM1MnYtNDJtLTE3NiA0MnY0MSIvPgogICAgPHBhdGggZD0iTTM2OCA2NzJ2NDhIMTkydjMzbTE3Ni0zM2gxNzZ2MzMiLz4KICA8L2c+CgogIDxnIHN0cm9rZS13aWR0aD0iMiI+CiAgICA8cmVjdCB4PSIxODIiIHk9IjMzIiB3aWR0aD0iMzcyIiBoZWlnaHQ9IjkxIiByeD0iMTYiIGZpbGw9IiMzNDM2MzgiIHN0cm9rZT0iIzk1YTViOSIvPgogICAgPHJlY3QgeD0iMTgyIiB5PSIxNzYiIHdpZHRoPSIzNzIiIGhlaWdodD0iOTMiIHJ4PSIxNiIgZmlsbD0iIzM0MzYzOCIgc3Ryb2tlPSIjOTVhNWI5Ii8+CiAgICA8cmVjdCB4PSIyNyIgeT0iMzM0IiB3aWR0aD0iMzMwIiBoZWlnaHQ9IjE1NSIgcng9IjE2IiBmaWxsPSIjMmQzZDM1IiBzdHJva2U9IiMwMGE4NDUiLz4KICAgIDxyZWN0IHg9IjM3OCIgeT0iMzM0IiB3aWR0aD0iMzMwIiBoZWlnaHQ9IjE1NSIgcng9IjE2IiBmaWxsPSIjMzgzMzNmIiBzdHJva2U9IiM5ODU1ZmYiLz4KICAgIDxyZWN0IHg9IjE4MiIgeT0iNTcyIiB3aWR0aD0iMzcyIiBoZWlnaHQ9IjEwMCIgcng9IjE2IiBmaWxsPSIjMmIzYzNiIiBzdHJva2U9IiMwMGE4OWQiLz4KICAgIDxyZWN0IHg9IjI3IiB5PSI3NTMiIHdpZHRoPSIzMzAiIGhlaWdodD0iMTIwIiByeD0iMTYiIGZpbGw9IiMzMDM5NDQiIHN0cm9rZT0iIzM4ODNmZiIvPgogICAgPHJlY3QgeD0iMzc4IiB5PSI3NTMiIHdpZHRoPSIzMzAiIGhlaWdodD0iMTIwIiByeD0iMTYiIGZpbGw9IiMyZDNkMzUiIHN0cm9rZT0iIzAwYTg0NSIvPgogIDwvZz4KCiAgPGcgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiI+CiAgICA8ZyBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIj4KICAgICAgPHRleHQgeD0iMzY4IiB5PSI3MCI+UGhvdG8gLyBWaWRlbyAvIENhbWVyYTwvdGV4dD4KICAgICAgPHRleHQgeD0iMzY4IiB5PSIyMTUiPkZpbHRlciBPcmNoZXN0cmF0b3I8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjE5MiIgeT0iMzc1Ij5Db2xvciBGaWx0ZXIgRW5naW5lPC90ZXh0PgogICAgICA8dGV4dCB4PSI1NDMiIHk9IjM3NSI+RmFjZSBMZW5zIEVuZ2luZTwvdGV4dD4KICAgICAgPHRleHQgeD0iMzY4IiB5PSI2MTMiPkNvbXBvc2l0aW5nIEVuZ2luZTwvdGV4dD4KICAgICAgPHRleHQgeD0iMTkyIiB5PSI4MDIiPkxpdmUgUHJldmlldzwvdGV4dD4KICAgICAgPHRleHQgeD0iNTQzIiB5PSI4MDIiPkZpbmFsIFJlbmRlcjwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI1MDAiPgogICAgICA8dGV4dCB4PSIzNjgiIHk9IjEwMiIgZmlsbD0iI2JjYmNiYyI+SW5wdXQgbWVkaWE8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjM2OCIgeT0iMjQ2IiBmaWxsPSIjYmNiY2JjIj5KU09OIC8gWUFNTCBkZWZpbml0aW9uczwvdGV4dD4KICAgICAgPHRleHQgeD0iMTkyIiB5PSI0MTAiPkxVVHMgwrcgQ3VydmVzIMK3IEVmZmVjdHM8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjU0MyIgeT0iNDEwIj5MYW5kbWFya3MgwrcgTWVzaCDCtyBNYXNrczwvdGV4dD4KICAgICAgPHRleHQgeD0iMTkyIiB5PSI0NTEiIGZpbGw9IiMwMGE4NDUiIGZvbnQtd2VpZ2h0PSI3MDAiPkZGbXBlZzwvdGV4dD4KICAgICAgPHRleHQgeD0iNTQzIiB5PSI0NTEiIGZpbGw9IiM5ODU1ZmYiIGZvbnQtd2VpZ2h0PSI3MDAiPk1lZGlhUGlwZSArIFdlYkdMPC90ZXh0PgogICAgICA8dGV4dCB4PSIzNjgiIHk9IjY0NyI+TWFza3MgwrcgT3ZlcmxheXMgwrcgU3RpY2tlcnM8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjE5MiIgeT0iODM3Ij5DYW52YXMgLyBXZWJHTDwvdGV4dD4KICAgICAgPHRleHQgeD0iNTQzIiB5PSI4MzciPkZGbXBlZyDCtyBKUEcgLyBNUDQ8L3RleHQ+CiAgICA8L2c+CiAgPC9nPgoKICA8ZyBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmaWxsPSIjYmNiY2JjIj4KICAgIDxyZWN0IHg9IjIxMiIgeT0iOTA4IiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBhODQ1Ii8+CiAgICA8dGV4dCB4PSIyMTAiIHk9IjkzMiI+TWVkaWEgcHJvY2Vzc2luZzwvdGV4dD4KICAgIDxyZWN0IHg9IjMyNyIgeT0iOTA4IiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTg1NWZmIi8+CiAgICA8dGV4dCB4PSIzMjUiIHk9IjkzMiI+Q29tcHV0ZXIgdmlzaW9uPC90ZXh0PgogICAgPHJlY3QgeD0iNDMzIiB5PSI5MDgiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMzODgzZmYiLz4KICAgIDx0ZXh0IHg9IjQzMSIgeT0iOTMyIj5Vc2VyIGludGVyZmFjZTwvdGV4dD4KICA8L2c+Cjwvc3ZnPgo=" width="736" height="952" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="recommended-technology-stack">Recommended technology stack<a href="https://rebelion.la/video-and-image-filters-with-no-ai-and-free#recommended-technology-stack" class="hash-link" aria-label="Direct link to Recommended technology stack" title="Direct link to Recommended technology stack" translate="no">​</a></h3>
+<table><thead><tr><th>Component</th><th>Technology</th></tr></thead><tbody><tr><td>Frontend</td><td>React + TypeScript</td></tr><tr><td>Live preview</td><td>Canvas / WebGL</td></tr><tr><td>Facial recognition of features</td><td>MediaPipe Tasks Vision</td></tr><tr><td>Background segmentation</td><td>MediaPipe Image Segmenter</td></tr><tr><td>Face deformation</td><td>WebGL / OpenCV</td></tr><tr><td>Rendering</td><td>FFmpeg</td></tr><tr><td>Filter definitions</td><td>JSON / YAML</td></tr><tr><td>Backend</td><td>Bun or Node.js</td></tr><tr><td>Filter assets</td><td>Local filesystem or object storage</td></tr></tbody></table>
+<p>All of this can run locally without calling an external AI service.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="7-make-filters-declarative-instead-of-hardcoded">7. Make filters declarative instead of hardcoded<a href="https://rebelion.la/video-and-image-filters-with-no-ai-and-free#7-make-filters-declarative-instead-of-hardcoded" class="hash-link" aria-label="Direct link to 7. Make filters declarative instead of hardcoded" title="Direct link to 7. Make filters declarative instead of hardcoded" translate="no">​</a></h2>
+<p>This is probably the architectural approach I find most interesting: <strong>a filter-as-code engine.</strong></p>
+<p>Imagine defining a complete beauty filter using YAML:</p>
+<div class="language-yaml codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-yaml codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token key atrule">id</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> natural</span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain">beauty</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token key atrule">name</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> Natural Beauty</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token key atrule">version</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> 1.0.0</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token key atrule">input</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token key atrule">types</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain"> image</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain"> video</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token key atrule">parameters</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token key atrule">intensity</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">type</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> number</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">min</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> </span><span class="token number">0</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">max</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> </span><span class="token number">1</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">default</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> </span><span class="token number">0.7</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token key atrule">pipeline</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain"> </span><span class="token key atrule">type</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> face</span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain">detection</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">engine</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> mediapipe</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain"> </span><span class="token key atrule">type</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> skin</span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain">mask</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">region</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> face</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">exclude</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">      </span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain"> eyes</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">      </span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain"> lips</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">      </span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain"> eyebrows</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain"> </span><span class="token key atrule">type</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> skin</span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain">smoothing</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">engine</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> ffmpeg</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">filter</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> bilateral</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">intensity</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> $intensity</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain"> </span><span class="token key atrule">type</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> color</span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain">grading</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">engine</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> ffmpeg</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">lut</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> natural</span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain">beauty.cube</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain"> </span><span class="token key atrule">type</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> sharpen</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">intensity</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> </span><span class="token number">0.2</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token key atrule">output</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token key atrule">preserve-resolution</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> </span><span class="token boolean important">true</span><br></div></code></pre></div></div>
+<p>Or an augmented reality lens:</p>
+<div class="language-yaml codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-yaml codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token key atrule">id</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> funny</span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain">dog</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token key atrule">name</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> Funny Dog</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token key atrule">pipeline</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain"> </span><span class="token key atrule">type</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> face</span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain">detection</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">engine</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> mediapipe</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain"> </span><span class="token key atrule">type</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> overlay</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">asset</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> dog</span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain">ears.png</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">anchor</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> forehead</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">scale-relative-to</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> face</span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain">width</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">follow-rotation</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> </span><span class="token boolean important">true</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain"> </span><span class="token key atrule">type</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> overlay</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">asset</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> dog</span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain">nose.png</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">anchor</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> nose</span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain">tip</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">scale-relative-to</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> nose</span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain">width</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain"> </span><span class="token key atrule">type</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> color</span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain">grading</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">lut</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> playful.cube</span><br></div></code></pre></div></div>
+<p>These are proposed contracts for a custom engine, not formats natively supported by FFmpeg. Your orchestrator would translate them into the corresponding computer vision operations and FFmpeg filter graphs.</p>
+<p>The benefit is that filters become:</p>
+<ul>
+<li class="">Reusable and composable.</li>
+<li class="">Portable between photos and videos.</li>
+<li class="">Version-controlled.</li>
+<li class="">Shareable and extensible.</li>
+<li class="">Predictable, without generative AI costs.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="in-summary">In summary<a href="https://rebelion.la/video-and-image-filters-with-no-ai-and-free#in-summary" class="hash-link" aria-label="Direct link to In summary" title="Direct link to In summary" translate="no">​</a></h2>
+<p>I wouldn't try to replicate Snapchat entirely. Instead, I would build a <strong>declarative, extensible Photo and Video Effects Engine</strong>.</p>
+<p>The architectural principle would be:</p>
+<p><strong>FFmpeg for rendering + MediaPipe for understanding + WebGL for transformation + YAML for orchestration.</strong></p>
+<p>You could potentially use the same engine for photo editing, video post-production, virtual avatars, social media content creation, product photography and live camera effects.</p>
+<p>And unlike a generative AI image editor, these operations can be repeatable, inexpensive, offline-capable and under the user's control.</p>
+<p>The underlying technology is already available. The opportunity is in how you bring it together into a reusable system.</p>
+<p>Given the open-source resources listed below, you can start building your own photo and video effects engine without relying on generative AI. Try it and let me know how it goes, or let me know if you run into any challenges and need guidance or if you would like me to create an example implementation.</p>
+<p>Go Rebels! ✊🏽</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="open-source-resources">Open-source resources<a href="https://rebelion.la/video-and-image-filters-with-no-ai-and-free#open-source-resources" class="hash-link" aria-label="Direct link to Open-source resources" title="Direct link to Open-source resources" translate="no">​</a></h2>
+<table><thead><tr><th>Project</th><th>Purpose</th></tr></thead><tbody><tr><td><a href="https://ffmpeg.org/ffmpeg-filters.html" target="_blank" rel="noopener noreferrer" class="">FFmpeg Filters</a></td><td>Media processing</td></tr><tr><td><a href="https://github.com/google-ai-edge/mediapipe" target="_blank" rel="noopener noreferrer" class="">MediaPipe</a></td><td>Face detection and segmentation</td></tr><tr><td><a href="https://github.com/opencv/opencv" target="_blank" rel="noopener noreferrer" class="">OpenCV</a></td><td>Image manipulation</td></tr><tr><td><a href="https://pixijs.com/" target="_blank" rel="noopener noreferrer" class="">PixiJS</a></td><td>GPU-accelerated 2D rendering</td></tr><tr><td><a href="https://threejs.org/" target="_blank" rel="noopener noreferrer" class="">Three.js</a></td><td>3D augmented reality objects</td></tr><tr><td><a href="https://ffmpegwasm.netlify.app/" target="_blank" rel="noopener noreferrer" class="">FFmpeg.wasm</a></td><td>Browser-based FFmpeg processing</td></tr><tr><td><a href="https://github.com/BradLarson/GPUImage" target="_blank" rel="noopener noreferrer" class="">GPUImage</a></td><td>GPU-based image filters for Apple platforms</td></tr></tbody></table>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[Video Production Is Becoming Code: Build an AI Video Production System]]></title>
             <link>https://rebelion.la/ai/video-editing-is-becoming-code</link>
@@ -3391,323 +3518,6 @@ They need:</p>
             <category>DevOps</category>
             <category>Security</category>
             <category>Governance</category>
-        </item>
-        <item>
-            <title><![CDATA[Turn Voice Notes Into Production-Ready Content with Local AI Transcription]]></title>
-            <link>https://rebelion.la/ai/local-ai-transcription-vibe</link>
-            <guid>https://rebelion.la/ai/local-ai-transcription-vibe</guid>
-            <pubDate>Sat, 02 May 2026 22:49:45 GMT</pubDate>
-            <description><![CDATA[Learn how to use a local AI transcription tool, to transform voice notes into clean production-ready content, technical documentation, blog posts, and operational knowledge.]]></description>
-            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="stop-losing-great-ideas-turn-voice-notes-into-production-ready-content-with-local-ai">Stop Losing Great Ideas: Turn Voice Notes Into Production-Ready Content with Local AI<a href="https://rebelion.la/ai/local-ai-transcription-vibe#stop-losing-great-ideas-turn-voice-notes-into-production-ready-content-with-local-ai" class="hash-link" aria-label="Direct link to Stop Losing Great Ideas: Turn Voice Notes Into Production-Ready Content with Local AI" title="Direct link to Stop Losing Great Ideas: Turn Voice Notes Into Production-Ready Content with Local AI" translate="no">​</a></h2>
-<p>Every technical founder, architect, DevOps engineer, or creator eventually hits the same problem:</p>
-<p>You have brilliant ideas... at the worst possible time.</p>
-<p>Driving. Walking. Cooking. At the gym. In the middle of debugging something.</p>
-<p>And by the time you sit in front of your laptop?</p>
-<p>The idea is gone.</p>
-<p>Or worse:
-You remember <em>just enough</em> to know it was good.</p>
-<p>That used to happen to me constantly.</p>
-<p>As someone building projects like <a href="https://hapi.mcp.com.ai/" target="_blank" rel="noopener noreferrer" class="">HAPI MCP</a>, <a href="https://clawster.my/" target="_blank" rel="noopener noreferrer" class="">My Clawster</a>, and multiple content platforms, I realized something important:</p>
-<blockquote>
-<p>The bottleneck is not ideas anymore.</p>
-<p>The bottleneck is capturing and operationalizing them fast enough.</p>
-</blockquote>
-<p>That is why I started experimenting with local AI transcription workflows. I was struggling to capture my best thinking and turn it into reusable content. I needed a way to quickly transcribe voice notes and then clean them up for production use.</p>
-<p>I found a tool that completely changed how I capture technical thinking, content ideas, architecture discussions, and operational knowledge. It is called <strong>Vibe</strong>, and it is a local-first AI transcription tool powered by Whisper models!</p>
-<p><a href="https://github.com/thewh1teagle/vibe" target="_blank" rel="noopener noreferrer" class=""><strong>Vibe on GitHub</strong></a></p>
-<hr>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-local-ai-transcription-matters-more-than-people-think">Why Local AI Transcription Matters More Than People Think<a href="https://rebelion.la/ai/local-ai-transcription-vibe#why-local-ai-transcription-matters-more-than-people-think" class="hash-link" aria-label="Direct link to Why Local AI Transcription Matters More Than People Think" title="Direct link to Why Local AI Transcription Matters More Than People Think" translate="no">​</a></h3>
-<p>Most people think transcription tools are only for meetings or podcasts.</p>
-<p>That is massively underestimating the value.</p>
-<p>If you are a:</p>
-<ul>
-<li class="">Developer</li>
-<li class="">Platform engineer</li>
-<li class="">Technical Product Manager</li>
-<li class="">Founder</li>
-<li class="">Content creator</li>
-<li class="">DevOps engineer</li>
-<li class="">Architect</li>
-<li class="">AI builder</li>
-</ul>
-<p>...your voice notes are probably one of your most valuable assets. If you don't capture them, they disappear. Because your best insights rarely happen while sitting perfectly organized in Notion or any other note-taking app.</p>
-<p>They happen in motion.</p>
-<p>The challenge is turning:</p>
-<ul>
-<li class="">messy thoughts</li>
-<li class="">fragmented explanations</li>
-<li class="">troubleshooting sessions</li>
-<li class="">architecture reasoning</li>
-<li class="">random innovation sparks</li>
-</ul>
-<p>...into structured, reusable, searchable material.</p>
-<p>That is where local AI tools like Vibe become game changers.</p>
-<hr>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-is-vibe">What Is Vibe?<a href="https://rebelion.la/ai/local-ai-transcription-vibe#what-is-vibe" class="hash-link" aria-label="Direct link to What Is Vibe?" title="Direct link to What Is Vibe?" translate="no">​</a></h2>
-<p><a href="https://github.com/thewh1teagle/vibe" target="_blank" rel="noopener noreferrer" class="">Vibe GitHub Repository</a></p>
-<p>Vibe is a local-first AI transcription tool powered by Whisper models.</p>
-<p>What makes it special?</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="key-benefits">Key Benefits<a href="https://rebelion.la/ai/local-ai-transcription-vibe#key-benefits" class="hash-link" aria-label="Direct link to Key Benefits" title="Direct link to Key Benefits" translate="no">​</a></h3>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-local-processing">1. Local Processing<a href="https://rebelion.la/ai/local-ai-transcription-vibe#1-local-processing" class="hash-link" aria-label="Direct link to 1. Local Processing" title="Direct link to 1. Local Processing" translate="no">​</a></h4>
-<p>Your audio stays on your machine.</p>
-<p>This is huge for:</p>
-<ul>
-<li class="">enterprise environments</li>
-<li class="">regulated industries</li>
-<li class="">confidential architecture discussions</li>
-<li class="">customer-sensitive information</li>
-<li class="">airgapped workflows</li>
-<li class="">zero-trust environments</li>
-</ul>
-<p>As someone who works heavily with enterprise and airgapped systems, this immediately caught my attention.</p>
-<hr>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-surprisingly-accurate">2. Surprisingly Accurate<a href="https://rebelion.la/ai/local-ai-transcription-vibe#2-surprisingly-accurate" class="hash-link" aria-label="Direct link to 2. Surprisingly Accurate" title="Direct link to 2. Surprisingly Accurate" translate="no">​</a></h4>
-<p>Even with technical language.</p>
-<p>I tested it with:</p>
-<ul>
-<li class="">Kubernetes concepts</li>
-<li class="">MCP terminology</li>
-<li class="">API-first discussions</li>
-<li class="">infrastructure conversations</li>
-<li class="">architecture brainstorming</li>
-</ul>
-<p>And the results were impressive.</p>
-<p>Especially compared to traditional cloud transcription services.</p>
-<hr>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-perfect-for-thinking-out-loud">3. Perfect for "Thinking Out Loud"<a href="https://rebelion.la/ai/local-ai-transcription-vibe#3-perfect-for-thinking-out-loud" class="hash-link" aria-label="Direct link to 3. Perfect for &quot;Thinking Out Loud&quot;" title="Direct link to 3. Perfect for &quot;Thinking Out Loud&quot;" translate="no">​</a></h4>
-<p>This is the killer feature.</p>
-<p>You do not need polished audio.</p>
-<p>You can literally:</p>
-<ul>
-<li class="">record yourself walking</li>
-<li class="">brainstorm ideas verbally</li>
-<li class="">explain architectures casually</li>
-<li class="">dump raw thoughts</li>
-</ul>
-<p>Then later:</p>
-<ul>
-<li class="">
-<p>clean the transcript</p>
-</li>
-<li class="">
-<p>organize ideas</p>
-</li>
-<li class="">
-<p>transform them into:</p>
-<ul>
-<li class="">blog posts</li>
-<li class="">PRDs</li>
-<li class="">LinkedIn posts</li>
-<li class="">tutorials</li>
-<li class="">technical documentation</li>
-<li class="">operational runbooks</li>
-</ul>
-</li>
-</ul>
-<hr>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="my-real-workflow-using-vibe">My Real Workflow Using Vibe<a href="https://rebelion.la/ai/local-ai-transcription-vibe#my-real-workflow-using-vibe" class="hash-link" aria-label="Direct link to My Real Workflow Using Vibe" title="Direct link to My Real Workflow Using Vibe" translate="no">​</a></h2>
-<p>This is where things become practical.</p>
-<p>Here is my current workflow.</p>
-<hr>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-1--record-everything">Step 1 — Record Everything<a href="https://rebelion.la/ai/local-ai-transcription-vibe#step-1--record-everything" class="hash-link" aria-label="Direct link to Step 1 — Record Everything" title="Direct link to Step 1 — Record Everything" translate="no">​</a></h3>
-<p>I stopped trying to "remember later."</p>
-<p>Instead:</p>
-<ul>
-<li class="">I record quick audio notes</li>
-<li class="">architecture thoughts</li>
-<li class="">debugging discoveries</li>
-<li class="">product ideas</li>
-<li class="">content hooks</li>
-<li class="">system designs</li>
-</ul>
-<p>Sometimes they are 30 seconds.</p>
-<p>Sometimes 15 minutes.</p>
-<p>The important part:
-<strong>Capture first. Organize later.</strong></p>
-<hr>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-2--transcribe-locally-with-vibe">Step 2 — Transcribe Locally with Vibe<a href="https://rebelion.la/ai/local-ai-transcription-vibe#step-2--transcribe-locally-with-vibe" class="hash-link" aria-label="Direct link to Step 2 — Transcribe Locally with Vibe" title="Direct link to Step 2 — Transcribe Locally with Vibe" translate="no">​</a></h3>
-<p>Using Vibe, I generate transcripts locally.</p>
-<p>This gives me:</p>
-<ul>
-<li class="">searchable knowledge</li>
-<li class="">reusable technical thinking</li>
-<li class="">content seeds</li>
-<li class="">documentation drafts</li>
-</ul>
-<p>And because it is local-first:</p>
-<ul>
-<li class="">no vendor lock-in</li>
-<li class="">no API costs</li>
-<li class="">no privacy concerns</li>
-<li class="">no token usage explosion</li>
-</ul>
-<p>That matters more than people realize.</p>
-<p>Especially if you are building an AI-heavy workflow.</p>
-<hr>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-3--clean-the-transcript">Step 3 — Clean the Transcript<a href="https://rebelion.la/ai/local-ai-transcription-vibe#step-3--clean-the-transcript" class="hash-link" aria-label="Direct link to Step 3 — Clean the Transcript" title="Direct link to Step 3 — Clean the Transcript" translate="no">​</a></h3>
-<p>The raw transcript becomes the foundation.</p>
-<p>Then I:</p>
-<ul>
-<li class="">remove filler words</li>
-<li class="">improve structure</li>
-<li class="">split ideas into sections</li>
-<li class="">identify hooks</li>
-<li class="">extract insights</li>
-</ul>
-<p>This transforms chaotic voice notes into structured knowledge.</p>
-<hr>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-4--production-ready-material">Step 4 — Production-Ready Material<a href="https://rebelion.la/ai/local-ai-transcription-vibe#step-4--production-ready-material" class="hash-link" aria-label="Direct link to Step 4 — Production-Ready Material" title="Direct link to Step 4 — Production-Ready Material" translate="no">​</a></h3>
-<p>This is where the magic happens.</p>
-<p>One voice note can become:</p>
-<table><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>Random architecture rant</td><td>Technical blog post</td></tr><tr><td>Operational troubleshooting</td><td>Internal documentation</td></tr><tr><td>Product brainstorming</td><td>PRD draft</td></tr><tr><td>Walking idea</td><td>LinkedIn content</td></tr><tr><td>AI workflow explanation</td><td>YouTube script</td></tr><tr><td>MCP concept discussion</td><td>Educational article</td></tr></tbody></table>
-<p>This dramatically increases leverage.</p>
-<hr>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-this-workflow-is-powerful-for-technical-professionals">Why This Workflow Is Powerful for Technical Professionals<a href="https://rebelion.la/ai/local-ai-transcription-vibe#why-this-workflow-is-powerful-for-technical-professionals" class="hash-link" aria-label="Direct link to Why This Workflow Is Powerful for Technical Professionals" title="Direct link to Why This Workflow Is Powerful for Technical Professionals" translate="no">​</a></h2>
-<p>Most engineers underestimate something:</p>
-<p><strong>Your thinking process itself is valuable.</strong></p>
-<p>Not just the final code.</p>
-<p>Your:</p>
-<ul>
-<li class="">debugging logic</li>
-<li class="">architecture decisions</li>
-<li class="">tradeoff analysis</li>
-<li class="">system reasoning</li>
-<li class="">operational discoveries</li>
-</ul>
-<p>...all contain valuable intellectual property.</p>
-<p>The problem is:
-Most of it disappears.</p>
-<p><strong>Voice-to-knowledge workflows</strong> solve that.</p>
-<hr>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="local-ai-is-quietly-becoming-a-superpower">Local AI Is Quietly Becoming a Superpower<a href="https://rebelion.la/ai/local-ai-transcription-vibe#local-ai-is-quietly-becoming-a-superpower" class="hash-link" aria-label="Direct link to Local AI Is Quietly Becoming a Superpower" title="Direct link to Local AI Is Quietly Becoming a Superpower" translate="no">​</a></h2>
-<p>There is another important trend happening here.</p>
-<p>More creators and engineers are moving toward:</p>
-<ul>
-<li class="">local AI</li>
-<li class="">local LLMs</li>
-<li class="">offline tooling</li>
-<li class="">private workflows</li>
-<li class="">edge AI</li>
-<li class="">self-hosted productivity</li>
-</ul>
-<p>Why?</p>
-<p>Because relying entirely on SaaS AI platforms creates friction:</p>
-<ul>
-<li class="">recurring costs</li>
-<li class="">privacy concerns</li>
-<li class="">API dependency</li>
-<li class="">vendor lock-in</li>
-<li class="">unpredictable pricing</li>
-<li class="">latency</li>
-</ul>
-<p>Tools like Vibe represent a different direction:</p>
-<blockquote>
-<p>AI that works for you locally.</p>
-</blockquote>
-<p>And honestly?</p>
-<p>I think this trend is only getting started.</p>
-<hr>
-<p>OK, now you may be thinking:</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-to-install-vibe">How to Install Vibe<a href="https://rebelion.la/ai/local-ai-transcription-vibe#how-to-install-vibe" class="hash-link" aria-label="Direct link to How to Install Vibe" title="Direct link to How to Install Vibe" translate="no">​</a></h2>
-<p>You can find the official project here:</p>
-<p><a href="https://github.com/thewh1teagle/vibe" target="_blank" rel="noopener noreferrer" class="">Vibe GitHub Repository</a></p>
-<p>The repository contains installation instructions for multiple platforms.</p>
-<p>The setup is relatively straightforward.</p>
-<p>Once installed:</p>
-<ol>
-<li class="">Record your audio</li>
-<li class="">Feed it into Vibe</li>
-<li class="">Generate transcript</li>
-<li class="">Clean the content</li>
-<li class="">Repurpose it into production-ready material</li>
-</ol>
-<p>Simple idea.
-Massive leverage.</p>
-<hr>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="real-use-cases-for-engineers-and-ai-builders">Real Use Cases for Engineers and AI Builders<a href="https://rebelion.la/ai/local-ai-transcription-vibe#real-use-cases-for-engineers-and-ai-builders" class="hash-link" aria-label="Direct link to Real Use Cases for Engineers and AI Builders" title="Direct link to Real Use Cases for Engineers and AI Builders" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="technical-documentation">Technical Documentation<a href="https://rebelion.la/ai/local-ai-transcription-vibe#technical-documentation" class="hash-link" aria-label="Direct link to Technical Documentation" title="Direct link to Technical Documentation" translate="no">​</a></h3>
-<p>Explain systems verbally instead of manually typing everything from scratch.</p>
-<hr>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="incident-retrospectives">Incident Retrospectives<a href="https://rebelion.la/ai/local-ai-transcription-vibe#incident-retrospectives" class="hash-link" aria-label="Direct link to Incident Retrospectives" title="Direct link to Incident Retrospectives" translate="no">​</a></h3>
-<p>Record your debugging journey immediately after solving an issue.</p>
-<p>You will capture insights that normally disappear.</p>
-<hr>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="content-creation">Content Creation<a href="https://rebelion.la/ai/local-ai-transcription-vibe#content-creation" class="hash-link" aria-label="Direct link to Content Creation" title="Direct link to Content Creation" translate="no">​</a></h3>
-<p>Transform voice notes into:</p>
-<ul>
-<li class="">blogs</li>
-<li class="">LinkedIn posts</li>
-<li class="">tutorials</li>
-<li class="">YouTube scripts</li>
-<li class="">newsletters</li>
-</ul>
-<hr>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="mcp-and-agent-workflows">MCP and Agent Workflows<a href="https://rebelion.la/ai/local-ai-transcription-vibe#mcp-and-agent-workflows" class="hash-link" aria-label="Direct link to MCP and Agent Workflows" title="Direct link to MCP and Agent Workflows" translate="no">​</a></h3>
-<p>Voice notes can become:</p>
-<ul>
-<li class="">prompts</li>
-<li class="">skills</li>
-<li class="">workflow instructions</li>
-<li class="">operational procedures</li>
-<li class="">agent memory seeds</li>
-</ul>
-<p>This becomes incredibly powerful when combined with AI agents.</p>
-<hr>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-bigger-lesson-here">The Bigger Lesson Here<a href="https://rebelion.la/ai/local-ai-transcription-vibe#the-bigger-lesson-here" class="hash-link" aria-label="Direct link to The Bigger Lesson Here" title="Direct link to The Bigger Lesson Here" translate="no">​</a></h2>
-<p>The real value is not transcription.</p>
-<p>The real value is:</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="converting-transient-thinking-into-reusable-systems">Converting transient thinking into reusable systems.<a href="https://rebelion.la/ai/local-ai-transcription-vibe#converting-transient-thinking-into-reusable-systems" class="hash-link" aria-label="Direct link to Converting transient thinking into reusable systems." title="Direct link to Converting transient thinking into reusable systems." translate="no">​</a></h3>
-<p>That is the actual unlock.</p>
-<p>Most people consume AI.</p>
-<p>Builders operationalize it.</p>
-<hr>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="final-thoughts">Final Thoughts<a href="https://rebelion.la/ai/local-ai-transcription-vibe#final-thoughts" class="hash-link" aria-label="Direct link to Final Thoughts" title="Direct link to Final Thoughts" translate="no">​</a></h2>
-<p>I genuinely think workflows like this are underrated.</p>
-<p>Especially for:</p>
-<ul>
-<li class="">technical founders</li>
-<li class="">engineers</li>
-<li class="">creators</li>
-<li class="">architects</li>
-<li class="">AI builders</li>
-</ul>
-<p>The ability to rapidly transform ideas into structured knowledge creates an unfair advantage over time.</p>
-<p>And because tools like Vibe run locally, they align perfectly with:</p>
-<ul>
-<li class="">privacy</li>
-<li class="">ownership</li>
-<li class="">AI independence</li>
-<li class="">enterprise requirements</li>
-<li class="">airgapped workflows</li>
-</ul>
-<p>If you constantly record ideas on the go, this tool is absolutely worth exploring.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="resources">Resources<a href="https://rebelion.la/ai/local-ai-transcription-vibe#resources" class="hash-link" aria-label="Direct link to Resources" title="Direct link to Resources" translate="no">​</a></h3>
-<ul>
-<li class=""><a href="https://github.com/thewh1teagle/vibe" target="_blank" rel="noopener noreferrer" class="">Vibe GitHub Repository</a></li>
-<li class=""><a href="https://github.com/openai/whisper" target="_blank" rel="noopener noreferrer" class="">Whisper by OpenAI</a></li>
-</ul>
-<hr>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="bonus-automate-the-workflow-with-skills">Bonus: Automate the Workflow with Skills<a href="https://rebelion.la/ai/local-ai-transcription-vibe#bonus-automate-the-workflow-with-skills" class="hash-link" aria-label="Direct link to Bonus: Automate the Workflow with Skills" title="Direct link to Bonus: Automate the Workflow with Skills" translate="no">​</a></h2>
-<p>After experimenting with this workflow, I created a Skill to automate parts of the process:</p>
-<ul>
-<li class="">transcript cleanup</li>
-<li class="">formatting</li>
-<li class="">content preparation</li>
-<li class="">production-ready transformations</li>
-</ul>
-<p>You can download them here:</p>
-<p>👉 <strong>[DOWNLOAD LINK HERE]</strong></p>
-<p>Go Rebels ✊🏼</p>]]></content:encoded>
-            <category>AI</category>
-            <category>Transcription</category>
-            <category>Local AI</category>
-            <category>Developer Tools</category>
-            <category>Productivity</category>
-            <category>Content Creation</category>
-            <category>Whisper</category>
-            <category>Voice Notes</category>
-            <category>MCP</category>
-            <category>DevOps</category>
         </item>
     </channel>
 </rss>
