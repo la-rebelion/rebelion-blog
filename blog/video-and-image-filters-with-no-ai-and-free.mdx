@@ -137,6 +137,31 @@ Here is a browser-based prototype of that concept.
 The presets are starting points using the controls above, not exact reproductions of the example commands. Replace `input.jpg` and `output.jpg` with your own file names before running the generated command.
 :::
 
+I took one of my personal photos and applied different LUTs to demonstrate the effect. Here are the results:
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.75rem', margin: '1.5rem 0'}}>
+  {[
+    ['adrian-2020.jpg', 'Original'],
+    ['golden.jpg', 'Golden Hour'],
+    ['vintage.jpg', 'Vintage Film'],
+    ['cinematic.jpg', 'Cinematic'],
+    ['teal-orange.jpg', 'Teal & Orange (LUT)'],
+    ['beauty.jpg', 'Soft Beauty'],
+    ['dramatic.jpg', 'Dramatic B&W'],
+    ['pastel.jpg', 'Pastel Pink'],
+  ].map(([file, label]) => (
+    <figure key={file} style={{margin: 0}}>
+      <img
+        src={`/img/adrian-pics/${file}`}
+        alt={`${label} filter applied to a personal photo`}
+        loading="lazy"
+        style={{width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', borderRadius: '8px', display: 'block'}}
+      />
+      <figcaption style={{textAlign: 'center', fontSize: '0.85rem', marginTop: '0.35rem'}}>{label}</figcaption>
+    </figure>
+  ))}
+</div>
+
 ## 4. The real opportunity: LUT-based filters
 
 Instead of manually defining hundreds of FFmpeg commands, you can use **Lookup Tables (LUTs)**.
