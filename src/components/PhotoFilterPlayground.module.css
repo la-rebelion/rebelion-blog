@@ -1,0 +1,120 @@
+.playground {
+  padding: 1rem;
+  border: 1px solid #494949;
+  border-radius: 1rem;
+  background: #303030;
+  color: #f5f5f5;
+  font-size: 0.875rem;
+}
+
+.presetLabel {
+  margin-bottom: 0.75rem;
+  color: #bdbdbd;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.preset,
+.copy,
+.reset {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.preset {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #565656;
+  border-radius: 2rem;
+  background: transparent;
+  color: #c8c8c8;
+}
+
+.preset[aria-pressed='true'] {
+  border-color: #444;
+  background: #444;
+  color: #fff;
+}
+
+.controls,
+.commandSection {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #494949;
+}
+
+.control {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.control:last-child {
+  margin-bottom: 0;
+}
+
+.controlHeading,
+.commandHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.controlHeading {
+  margin-bottom: 0.65rem;
+  color: #c8c8c8;
+}
+
+.value {
+  color: #fff;
+}
+
+.control input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: #fff;
+}
+
+.copy {
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  background: transparent;
+}
+
+.command {
+  display: block;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  overflow-wrap: anywhere;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #111;
+  color: #f5f5f5;
+  white-space: pre-wrap;
+}
+
+.status:not(:empty) {
+  margin-top: 0.5rem;
+}
+
+.reset {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  border: 1px solid #565656;
+  border-radius: 2rem;
+  background: transparent;
+}
+
+.preset:focus-visible,
+.copy:focus-visible,
+.reset:focus-visible,
+.control input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
